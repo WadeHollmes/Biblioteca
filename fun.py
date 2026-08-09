@@ -44,18 +44,22 @@ def cadastrar_livro(livros, livro): # Função para cadastrar um livro no dicion
     
     # saida de confirmação do cadastro do livro
     print("Livro cadastrado com sucesso!")
-    print(f"Titulo: {livro['Titulo']}, Autor: {livro['Autor']}, Ano: {livro['Ano']}")
+    print(f"Titulo: {livro['Titulo']}, Autor: {livro['Autor']}, Ano: {livro['Ano']}")   
 
-def consultar_livro(livros):
+
+    # limpeza do dicionário de livro para o próximo cadastro
+    livro.clear()
+
+def listar_livros(livros):
     if not livros:
         print("Nenhum livro cadastrado.")
         return
-    titulo = input("Digite o título do livro que deseja consultar: ").upper()
-    if titulo in livros:
-        livro = livros[titulo]
-        print(f"Titulo: {livro['titulo']}, Autor: {livro['autor']}, Ano: {livro['ano']}")
-    else:        print("Livro não encontrado.")
+    print("Lista de livros cadastrados:")
+    for titulo, livro in livros.items():
+        print(f"Titulo: {livro['Titulo']}, Autor: {livro['Autor']}, Ano: {livro['Ano']}")
 
 def atualizar_livro(livros):
     if not livros:
         print("Nenhum livro cadastrado")
+        return
+    titulo = input("Digite o título do livro que deseja atualizar: ").upper()
