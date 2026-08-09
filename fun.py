@@ -1,4 +1,4 @@
-def inicio():
+def inicio(): # Função para exibir a mensagem de boas-vindas e as opções do menu
     bem_vindo = "Bem-vindo à biblioteca!"
     cont = len(bem_vindo)
     print("=" * cont)
@@ -10,9 +10,10 @@ def inicio():
     print("=" * cont)
     print("O que deseja fazer?")
     print("1 - Cadastrar livro")
-    print("2 - Consultar livro")
-    print("3 - Atualizar livro")
-    excluir = "4 - Excluir livro"
+    print("2 - Listar livros")
+    print("3 - Consultar livro")
+    print("4 - Atualizar livro")
+    excluir = "5 - Excluir livro"
     print(excluir)
     cont = len(excluir)
     print("=" * cont)
@@ -21,15 +22,15 @@ def inicio():
     print(saida)
     print("=" * cont)
 
-def cadastrar_livro(livros, livro):
-    while True:
+def cadastrar_livro(livros, livro): # Função para cadastrar um livro no dicionário de livros
+    while True: # Loop para garantir que o título do livro seja único
         titulo = input("Digite o título do livro: ")
         if titulo not in livros:
             break
         print("Livro já cadastrado. Por favor, escolha outro título.")
-    livro['Titulo'] = titulo.capitalize()
-    livro['Autor'] = input("Digite o autor do livro: ").capitalize()
-    while True:
+    livro['Titulo'] = titulo.capitalize() # Armazena o título do livro com a primeira letra maiúscula
+    livro['Autor'] = input("Digite o autor do livro: ").capitalize() # Armazena o autor do livro com a primeira letra maiúscula
+    while True: # Loop para garantir que o ano de publicação seja um número inteiro
         try:
             ano = int(input("Digite o ano de publicação do livro: "))
             livro['Ano'] = ano
@@ -38,8 +39,8 @@ def cadastrar_livro(livros, livro):
             print("Digite um numero inteiro!")
         except:
             print("Algo de errado, tente novamente")
-    titulo = titulo.upper()
-    livros[titulo] = livro.copy()
+    titulo = titulo.upper() # Converte o título do livro para maiúsculas para garantir a consistência na chave do dicionário
+    livros[titulo] = livro.copy() # Adiciona o livro ao dicionário de livros
     
     # saida de confirmação do cadastro do livro
     print("Livro cadastrado com sucesso!")
