@@ -2,17 +2,23 @@ def inicio():
     bem_vindo = "Bem-vindo à biblioteca!"
     cont = len(bem_vindo)
     print("=" * cont)
-    print("Bem-vindo à biblioteca!")
+    print(bem_vindo)
     print("=" * cont)
-    print("Aqui você pode cadastrar, consultar, atualizar e excluir livros da biblioteca.")
+    mensagem = "Aqui você pode cadastrar, consultar, atualizar e excluir livros da biblioteca." 
+    cont = len(mensagem)
+    print(mensagem)
     print("=" * cont)
     print("O que deseja fazer?")
     print("1 - Cadastrar livro")
     print("2 - Consultar livro")
     print("3 - Atualizar livro")
-    print("4 - Excluir livro")
+    excluir = "4 - Excluir livro"
+    print(excluir)
+    cont = len(excluir)
     print("=" * cont)
-    print("Caso queira sair, use Cltrl + C")
+    saida = "Caso queira sair, use Cltrl + C"
+    cont = len(saida)
+    print(saida)
     print("=" * cont)
 
 def cadastrar_livro(livros, livro):
