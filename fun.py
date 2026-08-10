@@ -44,7 +44,9 @@ def cadastrar_livro(livros, livro): # Função para cadastrar um livro no dicion
     
     # saida de confirmação do cadastro do livro
     print("Livro cadastrado com sucesso!")
-    listar_livros(livros) # Chama a função para listar os livros cadastrados  
+    # exibir os detalhes do livro cadastrado
+    print(f"Detalhes do livro cadastrado: Titulo: {livro['Titulo']}, Autor: {livro['Autor']}, Ano: {livro['Ano']}")
+    #listar_livros(livros) # Chama a função para listar os livros cadastrados  
 
 
     # limpeza do dicionário de livro para o próximo cadastro
@@ -63,3 +65,46 @@ def atualizar_livro(livros):
         print("Nenhum livro cadastrado")
         return
     titulo = input("Digite o título do livro que deseja atualizar: ").upper()
+    atualizar = livros[titulo]
+    while True:
+        print("O que deseja atualizar?")
+        print("1 - Título")
+        print("2 - Autor")
+        print("3 - Ano de publicação")
+        print("4 - Sair da atualização")
+        opcao = input("Digite a opção desejada: ")
+        if opcao == "1":
+            novo_titulo = input("Digite o novo título do livro: ").capitalize()
+            atualizar['Titulo'] = novo_titulo
+            print(f"Detalhes do livro cadastrado: Titulo: {atualizar['Titulo']}, Autor: {atualizar['Autor']}, Ano: {atualizar['Ano']}")
+        elif opcao == "2":
+            novo_autor = input("Digite o novo autor do livro: ").capitalize()
+            atualizar['Autor'] = novo_autor
+            print(f"Detalhes do livro cadastrado: Titulo: {atualizar['Titulo']}, Autor: {atualizar['Autor']}, Ano: {atualizar['Ano']}")
+        elif opcao == "3":
+            while True: # Loop para garantir que o ano de publicação seja um número inteiro
+                    try:
+                        ano = int(input("Digite o ano de publicação do livro: "))
+                        atualizar['Ano'] = ano
+                        break
+                    except ValueError:
+                        print("Digite um numero inteiro!")
+                    except:
+                        print("Algo de errado, tente novamente")
+            print(f"Detalhes do livro cadastrado: Titulo: {atualizar['Titulo']}, Autor: {atualizar['Autor']}, Ano: {atualizar['Ano']}")
+        elif opcao == "4":
+            print("Saindo da atualização.")
+            break
+
+def excluir_livro(livros):
+    if not livros:
+        print("Nenhum livro cadastrado")
+        return
+    titulo = input("Digite o título do livro que deseja excluir: ").upper()
+    if titulo in livros:
+        del livros[titulo]
+        print(f"Livro '{titulo}' excluído com sucesso.")
+    else:
+        print(f"Livro '{titulo}' não encontrado.")
+
+            
