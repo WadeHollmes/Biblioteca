@@ -39,7 +39,6 @@ def cadastrar_livro(livros, livro): # Função para cadastrar um livro no dicion
             print("Digite um numero inteiro!")
         except:
             print("Algo de errado, tente novamente")
-    titulo = titulo.upper() # Converte o título do livro para maiúsculas para garantir a consistência na chave do dicionário
     livros[titulo] = livro.copy() # Adiciona o livro ao dicionário de livros
     
     # saida de confirmação do cadastro do livro
@@ -64,7 +63,7 @@ def atualizar_livro(livros):
     if not livros:
         print("Nenhum livro cadastrado")
         return
-    titulo = input("Digite o título do livro que deseja atualizar: ").upper()
+    titulo = input("Digite o título do livro que deseja atualizar: ").capitalize()
     atualizar = livros[titulo]
     while True:
         print("O que deseja atualizar?")
@@ -100,7 +99,7 @@ def excluir_livro(livros):
     if not livros:
         print("Nenhum livro cadastrado")
         return
-    titulo = input("Digite o título do livro que deseja excluir: ").upper()
+    titulo = input("Digite o título do livro que deseja excluir: ").capitalize()
     if titulo in livros:
         del livros[titulo]
         print(f"Livro '{titulo}' excluído com sucesso.")
