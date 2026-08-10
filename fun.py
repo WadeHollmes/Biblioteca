@@ -25,11 +25,16 @@ def inicio(): # Função para exibir a mensagem de boas-vindas e as opções do 
 def cadastrar_livro(livros, livro): # Função para cadastrar um livro no dicionário de livros
     while True: # Loop para garantir que o título do livro seja único
         titulo = input("Digite o título do livro: ").capitalize() # Armazena o título do livro com a primeira letra maiúscula
-        if titulo not in livros:
+        if not livros.strip():
+            print("O campo não pode ficar vazio!")
+        elif titulo in livros:
+            print("Livro já cadastrado. Por favor, escolha outro título.")
+        else:
             break
+    
         print("Livro já cadastrado. Por favor, escolha outro título.")
     livro['Titulo'] = titulo
-    livro['Autor'] = input("Digite o autor do livro: ").capitalize() # Armazena o autor do livro com a primeira letra maiúscula
+    livro['Autor'] = input("Digite o autor do livro (enter para pular): ").capitalize() # Armazena o autor do livro com a primeira letra maiúscula
     while True: # Loop para garantir que o ano de publicação seja um número inteiro
         try:
             ano = int(input("Digite o ano de publicação do livro: "))
@@ -112,4 +117,16 @@ def excluir_livro(livros):
     else:
         print(f"Livro '{titulo}' não encontrado.")
 
-            
+
+
+
+while True: # Loop para garantir que o título do livro seja único
+    try:
+        titulo = input("Digite o título do livro: ").capitalize() # Armazena o título do livro com a primeira letra maiúscula
+    if not titulo.strip():
+        raise ValueError("O campo não pode ficar vazio!")
+    if titulo in livros:
+        raise ValueError("Livro já cadastrado. Por favor, escolha outro título.")
+    break
+
+
