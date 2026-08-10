@@ -64,7 +64,8 @@ def atualizar_livro(livros):
         print("Nenhum livro cadastrado")
         return
     titulo = input("Digite o título do livro que deseja atualizar: ").capitalize()
-    atualizar = livros[titulo]
+    atualizar = livros[titulo].copy()
+    del livros[titulo]
     while True:
         print("O que deseja atualizar?")
         print("1 - Título")
@@ -73,12 +74,16 @@ def atualizar_livro(livros):
         print("4 - Sair da atualização")
         opcao = input("Digite a opção desejada: ")
         if opcao == "1":
-            novo_titulo = input("Digite o novo título do livro: ").capitalize()
-            atualizar['Titulo'] = novo_titulo
+            titulo = input("Digite o novo título do livro: ").capitalize()
+            atualizar['Titulo'] = titulo
+            livros[titulo] = atualizar.copy() # Adiciona o livro ao dicionário de livros
+            
             print(f"Detalhes do livro cadastrado: Titulo: {atualizar['Titulo']}, Autor: {atualizar['Autor']}, Ano: {atualizar['Ano']}")
         elif opcao == "2":
             novo_autor = input("Digite o novo autor do livro: ").capitalize()
             atualizar['Autor'] = novo_autor
+            livros[titulo] = atualizar.copy() # Adiciona o livro ao dicionário de livros
+
             print(f"Detalhes do livro cadastrado: Titulo: {atualizar['Titulo']}, Autor: {atualizar['Autor']}, Ano: {atualizar['Ano']}")
         elif opcao == "3":
             while True: # Loop para garantir que o ano de publicação seja um número inteiro
@@ -90,6 +95,7 @@ def atualizar_livro(livros):
                         print("Digite um numero inteiro!")
                     except:
                         print("Algo de errado, tente novamente")
+            livros[titulo] = atualizar.copy() # Adiciona o livro ao dicionário de livros
             print(f"Detalhes do livro cadastrado: Titulo: {atualizar['Titulo']}, Autor: {atualizar['Autor']}, Ano: {atualizar['Ano']}")
         elif opcao == "4":
             print("Saindo da atualização.")
