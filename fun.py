@@ -24,11 +24,11 @@ def inicio(): # Função para exibir a mensagem de boas-vindas e as opções do 
 
 def cadastrar_livro(livros, livro): # Função para cadastrar um livro no dicionário de livros
     while True: # Loop para garantir que o título do livro seja único
-        titulo = input("Digite o título do livro: ")
+        titulo = input("Digite o título do livro: ").capitalize() # Armazena o título do livro com a primeira letra maiúscula
         if titulo not in livros:
             break
         print("Livro já cadastrado. Por favor, escolha outro título.")
-    livro['Titulo'] = titulo.capitalize() # Armazena o título do livro com a primeira letra maiúscula
+    livro['Titulo'] = titulo
     livro['Autor'] = input("Digite o autor do livro: ").capitalize() # Armazena o autor do livro com a primeira letra maiúscula
     while True: # Loop para garantir que o ano de publicação seja um número inteiro
         try:
@@ -44,7 +44,7 @@ def cadastrar_livro(livros, livro): # Função para cadastrar um livro no dicion
     
     # saida de confirmação do cadastro do livro
     print("Livro cadastrado com sucesso!")
-    print(f"Titulo: {livro['Titulo']}, Autor: {livro['Autor']}, Ano: {livro['Ano']}")   
+    listar_livros(livros) # Chama a função para listar os livros cadastrados  
 
 
     # limpeza do dicionário de livro para o próximo cadastro
@@ -55,7 +55,7 @@ def listar_livros(livros):
         print("Nenhum livro cadastrado.")
         return
     print("Lista de livros cadastrados:")
-    for titulo, livro in livros.items():
+    for titulo, livro in reversed(livros.items()):
         print(f"Titulo: {livro['Titulo']}, Autor: {livro['Autor']}, Ano: {livro['Ano']}")
 
 def atualizar_livro(livros):

@@ -8,7 +8,6 @@ while True:
         opcao = input("Digite a opção desejada: ")
         if opcao == "1":
             fun.cadastrar_livro(livros, livro)
-            print(livros.items())
         elif opcao == "2":
             fun.listar_livros(livros)
         elif opcao == "3":
